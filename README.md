@@ -1,15 +1,56 @@
+<div align="center">
+
+<img src="assets/logo.png" alt="Logo do HelpHer" width="420">
+
 # HelpHer - Detecção do Gesto Universal de Ajuda em imagens
 
-Detector da mão que faz o **Gesto Universal de Ajuda** (*Signal for Help*), com redes neurais convolucionais (YOLO11).
+**Um gesto silencioso só ajuda se alguém o enxergar.**<br>
+Detector da mão que faz o *Signal for Help*, com redes neurais convolucionais (YOLO11).
 
-Trabalho final da disciplina de **Inteligência Computacional** — Análise e Desenvolvimento de Sistemas, IFSP Campus Jacareí.
+![Python](https://img.shields.io/badge/Python-A81D5B?style=for-the-badge&logo=python&logoColor=white) ![YOLO11](https://img.shields.io/badge/YOLO11-E0286F?style=for-the-badge) ![MediaPipe](https://img.shields.io/badge/MediaPipe-A81D5B?style=for-the-badge&logo=mediapipe&logoColor=white) ![Roboflow](https://img.shields.io/badge/Roboflow-E0286F?style=for-the-badge&logo=roboflow&logoColor=white) ![Google Colab](https://img.shields.io/badge/Google_Colab-A81D5B?style=for-the-badge&logo=googlecolab&logoColor=white)
 
-**Integrantes:** Maria Clara Pastor da Silva, Camila Rocha Ribeiro e Helena Vieira Nascimento<br>
-**Professora:** Ana Paula Abrantes de Castro Shiguemori
+[🎬 **Vídeo**](https://drive.google.com/drive/folders/1LYkftSFXlaXJRN-p6lhJPOEEp514uPwt?usp=sharing) · [📄 **Resumo expandido**](resumo/Resumo_Expandido_HelpHer.pdf) · [🖥️ **Slides**](slides/HelpHer_slides.pdf) · [📓 **Notebook**](https://colab.research.google.com/drive/1ketZOvKzCpHNpMZ60He_FoN5RDyv8jBB?usp=sharing) · [🗂️ **Dados**](https://universe.roboflow.com/marias-workspace-rq2au/helpher)
 
+</div>
+
+> [!WARNING]
 > Este é um estudo acadêmico. O detector **não está pronto para uso real** como sistema de alerta.
 
-## Links
+## ✋ O gesto
+
+<div align="center">
+
+| 1️⃣ | 2️⃣ | 3️⃣ |
+|:---:|:---:|:---:|
+| **Palma aberta** | **Polegar dobrado** sobre a palma | **Dedos fechados** sobre o polegar |
+
+</div>
+
+## 📊 Em números
+
+<div align="center">
+
+| 🎞️ Vídeos | 🖼️ Imagens usadas | 🎯 mAP@0,5 no teste | 🔎 Positivas detectadas no teste |
+|:---:|:---:|:---:|:---:|
+| **36** | **6.333** | **0,917** | **81,9%** |
+
+<sub>Resultados da configuração B (YOLO11s). O teste tem apenas 4 vídeos.</sub>
+
+</div>
+
+## 👩‍💻 Quem fez
+
+<div align="center">
+
+| **Maria Clara**<br>Pastor da Silva | **Camila**<br>Rocha Ribeiro | **Helena**<br>Vieira Nascimento |
+|:---:|:---:|:---:|
+
+Trabalho final de **Inteligência Computacional** · Análise e Desenvolvimento de Sistemas · IFSP Campus Jacareí<br>
+Professora **Ana Paula Abrantes de Castro Shiguemori**
+
+</div>
+
+## 🔗 Links
 
 | O quê | Link |
 |---|---|
@@ -21,7 +62,7 @@ Trabalho final da disciplina de **Inteligência Computacional** — Análise e D
 | Slides | [PDF](slides/HelpHer_slides.pdf) |
 | Vídeo de apresentação | [Vídeo de Apresentação](https://drive.google.com/drive/folders/1LYkftSFXlaXJRN-p6lhJPOEEp514uPwt?usp=sharing) |
 
-## Problema
+## 🧩 Problema
 
 O gesto é feito com uma só mão em três movimentos: palma aberta, polegar dobrado sobre a palma e dedos fechados sobre o polegar. Ele só funciona se alguém o perceber. Este trabalho trata da primeira etapa dessa percepção: localizar a mão que faz o sinal em **um único quadro**.
 
@@ -29,7 +70,7 @@ O gesto é feito com uma só mão em três movimentos: palma aberta, polegar dob
 - **Entrada:** imagem RGB redimensionada para 224 × 224
 - **Saída:** zero ou mais caixas delimitadoras, cada uma com sua confiança
 
-## Dados
+## 🗃️ Dados
 
 - 7.393 quadros de 36 vídeos do SFH-Dataset: 5.632 com o sinal e 1.761 sem o sinal.
 - Caixas geradas automaticamente com o MediaPipe Hands (21 pontos da mão), com margem de 10% da imagem em cada lado.
@@ -43,7 +84,7 @@ O gesto é feito com uma só mão em três movimentos: palma aberta, polegar dob
 | Validação | 7 | 1.169 | 1.051 | 118 |
 | Teste | 4 | 609 | 447 | 162 |
 
-## Método
+## 🧠 Método
 
 ![Pipeline do experimento](resumo/figura1_pipeline.png)
 
@@ -56,7 +97,7 @@ Duas configurações, alterando **apenas o tamanho da rede**:
 
 Iguais nas duas: pesos pré-treinados no COCO, 30 épocas, imagens de 224, lote de 64, semente 0, AdamW (taxa 0,002 e momento 0,9), paciência 8 e aumento de dados padrão da Ultralytics.
 
-## Resultados
+## 🏆 Resultados
 
 | Configuração | Conjunto | Precisão | Revocação | mAP@0,5 | mAP@0,5:0,95 |
 |---|---|---|---|---|---|
@@ -74,7 +115,7 @@ Análise por imagem no teste (confiança mínima de 0,25; não verifica a posiç
 | A | 335 de 447 (74,9%) | 35 de 162 (21,6%) |
 | B | 366 de 447 (81,9%) | 29 de 162 (17,9%) |
 
-## Limitações
+## ⚠️ Limitações
 
 - Rótulos automáticos: a avaliação mede a concordância com o MediaPipe, não com um anotador humano.
 - Caixas maiores que a mão; o MediaPipe pode ter marcado a mão que não faz o gesto.
@@ -85,7 +126,7 @@ Análise por imagem no teste (confiança mínima de 0,25; não verifica a posiç
 
 **Próximo passo proposto:** decidir o alarme a partir de uma janela de vários quadros.
 
-## Como reproduzir
+## ▶️ Como reproduzir
 
 1. Abra o notebook de treino no Google Colab e salve uma cópia no seu Drive.
 2. Selecione um ambiente de execução com GPU (os resultados acima vieram de uma NVIDIA L4).
@@ -100,16 +141,27 @@ Os pesos treinados não estão neste repositório.
 
 O projeto do Roboflow tem um modelo de **classificação** ResNet18, treinado pela própria plataforma. Ele **não faz parte** dos resultados acima: resolve outra tarefa e usou outra divisão dos dados.
 
-## Estrutura
+## 📁 Estrutura
 
 ```
 ├── README.md
+├── assets/      # logo do projeto
 ├── notebooks/   # notebooks (.ipynb) e links do Colab
 ├── resumo/      # resumo expandido (PDF) e figura do pipeline
 └── slides/      # slides da apresentação
 ```
 
-## Créditos
+## 💜 Créditos
 
 - Dados: SHAFIQUE, Umair. *SFH-Dataset: signal for help, hand gesture detection*. Kaggle. Licença informada na página: Open Database / Database Contents.
 - Ferramentas: Python, Google Colab, Roboflow, MediaPipe, Ultralytics YOLO11, OpenCV, Pandas e Matplotlib.
+
+---
+
+<div align="center">
+
+<img src="assets/logo.png" alt="HelpHer" width="140">
+
+<sub>Código sob licença <a href="LICENSE">Apache 2.0</a>. Os dados seguem a licença do conjunto original.</sub>
+
+</div>

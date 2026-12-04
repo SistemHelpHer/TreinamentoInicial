@@ -105,7 +105,7 @@ O projeto do Roboflow tem um modelo de **classificação** ResNet18, treinado pe
 ```
 ├── README.md
 ├── notebooks/   # notebooks (.ipynb) e links do Colab
-├── resumo/      # resumo expandido (PDF, Word e Markdown)
+├── resumo/      # resumo expandido (PDF) e figura do pipeline
 └── slides/      # slides da apresentação
 ```
 

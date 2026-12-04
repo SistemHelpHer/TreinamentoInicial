@@ -1,4 +1,4 @@
-# HelpHer — Detecção do Gesto Universal de Ajuda em imagens
+# HelpHer - Detecção do Gesto Universal de Ajuda em imagens
 
 Detector da mão que faz o **Gesto Universal de Ajuda** (*Signal for Help*), com redes neurais convolucionais (YOLO11).
 

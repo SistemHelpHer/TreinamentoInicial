@@ -19,7 +19,7 @@ Trabalho final da disciplina de **Inteligência Computacional** — Análise e D
 | Conjunto de dados original | [SFH-Dataset (Kaggle)](https://www.kaggle.com/datasets/umairshafique/sfh-dataset) |
 | Resumo expandido | [PDF](resumo/Resumo_Expandido_HelpHer.pdf) |
 | Slides | [PDF](slides/HelpHer_slides.pdf) |
-| Vídeo de apresentação | *a adicionar* |
+| Vídeo de apresentação | [Vídeo de Apresentação](https://drive.google.com/drive/folders/1LYkftSFXlaXJRN-p6lhJPOEEp514uPwt?usp=sharing) |
 
 ## Problema
 

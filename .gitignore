@@ -1,0 +1,15 @@
+# segredos
+.env
+*.key
+
+# pesos, dados e resultados de treino
+*.pt
+runs/
+HelpHer-1/
+
+# temporarios
+.ipynb_checkpoints/
+__pycache__/
+Thumbs.db
+.DS_Store
+~$*

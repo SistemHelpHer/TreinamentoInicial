@@ -45,7 +45,7 @@ Detector da mão que faz o *Signal for Help*, com redes neurais convolucionais (
 | **Maria Clara**<br>Pastor da Silva | **Camila**<br>Rocha Ribeiro | **Helena**<br>Vieira Nascimento |
 |:---:|:---:|:---:|
 
-Trabalho final de **Inteligência Computacional** · Análise e Desenvolvimento de Sistemas · IFSP Campus Jacareí<br>
+Trabalho final da matéria de **Inteligência Computacional** · Análise e Desenvolvimento de Sistemas · IFSP Campus Jacareí<br>
 Professora **Ana Paula Abrantes de Castro Shiguemori**
 
 </div>
